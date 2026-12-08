@@ -1,6 +1,17 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  "/api"
+).trim();
+
+export const API_BASE_URL = rawApiUrl.replace(/\/+$/, "") || "/api";
+
+export const BACKEND_ORIGIN = /^https?:\/\//i.test(API_BASE_URL)
+  ? API_BASE_URL.replace(/\/api$/i, "")
+  : "";
+
 export const AUTH_TOKEN_KEY = "merchant_auth_token";
 export const AUTH_EXPIRED_EVENT = "merchant:auth-expired";
 

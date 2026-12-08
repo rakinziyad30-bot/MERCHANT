@@ -1,3 +1,5 @@
+import { BACKEND_ORIGIN } from "../services/api";
+
 export function formatCurrency(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -31,8 +33,11 @@ export function formatFileSize(bytes: number): string {
 
 export function resolveMediaUrl(url: string | null | undefined, fallback?: string): string {
   if (!url) return fallback || "";
-  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/uploads/")) {
+  if (url.startsWith("http://") || url.startsWith("https://")) {
     return url;
+  }
+  if (url.startsWith("/uploads/")) {
+    return `${BACKEND_ORIGIN}${url}`;
   }
   return fallback || url;
 }

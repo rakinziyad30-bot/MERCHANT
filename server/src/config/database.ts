@@ -11,6 +11,13 @@ const db = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   decimalNumbers: true,
+  ...(env.dbSsl
+    ? {
+        ssl: {
+          rejectUnauthorized: env.dbSslRejectUnauthorized,
+        },
+      }
+    : {}),
 });
 
 export default db;

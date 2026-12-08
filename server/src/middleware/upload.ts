@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import multer from "multer";
+import { env } from "../config/env.js";
 import { AppError } from "./errorHandler.js";
 
-export const UPLOADS_DIR = path.resolve(process.cwd(), "uploads");
+export const UPLOADS_DIR = env.uploadDir;
 export const PROOFS_DIR = path.resolve(UPLOADS_DIR, "proofs");
 
 if (!fs.existsSync(UPLOADS_DIR)) {

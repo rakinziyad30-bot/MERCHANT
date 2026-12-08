@@ -19,7 +19,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: env.clientOrigin.split(",").map((origin) => origin.trim()),
+    origin: env.clientOrigins,
     credentials: true,
   })
 );
@@ -70,7 +70,7 @@ app.use("/api", (_req, res) => {
 app.use(errorHandler);
 
 app.listen(env.port, () => {
-  console.log(`[MERCHANT] Server running on http://localhost:${env.port}`);
+  console.log(`[MERCHANT] Server listening on port ${env.port} (${env.nodeEnv})`);
 });
 
 export default app;
