@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+build/
+.vite/
+
+# Environment variables
+.env
+.env.*
+*/.env
+*/.env.*
+*.env~*
+!.env.example
+!*/*.env.example
+
+# Uploaded user media & payment proofs
+uploads/
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Local database dumps & temporary files
+*.sql.gz
+*.dump
+*.tmp
+*.bak
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Unused scaffold artifacts
+/clint
+/client/vite-project/
